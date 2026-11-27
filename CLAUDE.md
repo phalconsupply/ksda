@@ -7,7 +7,11 @@
 
 ## Production hiện tại: vnemr.com (VPS 103.110.87.80)
 
-Ở thời điểm 27/11/2026, khảo sát vẫn chạy bằng **bản cũ nằm trong repo KSK** (`/var/www/ksk/khaosat`, git `phalconsupply/ksk` nhánh main). Dự án này chưa được deploy lên đây.
+Từ 27/11/2026, `https://vnemr.com/khaosat/` chạy **dự án này** (repo `phalconsupply/ksda`, nhánh main), clone tại `/var/www/khaosat`.
+- `Alias /khaosat /var/www/khaosat` khai trong `ksk.conf` và `ksk-le-ssl.conf` (khối `# === KHAO SAT`).
+- CSDL `khaosat`, user MySQL `khaosat`@localhost. `.env` có quyền root:www-data 640.
+- Cập nhật mã nguồn: `cd /var/www/khaosat && git pull` (sau khi người dùng đồng ý deploy).
+- Bản cũ `/var/www/ksk/khaosat` (repo KSK) vẫn còn nhưng không được dùng nữa. Bảng `ks_*` trong `ksk_lamdong` là dữ liệu cũ, đã chép sang `khaosat`. Bản sao lưu nằm ở `/root/backup/`.
 
 ### SSH
 - Máy chủ chỉ cho đăng nhập bằng key; đăng nhập bằng mật khẩu đã tắt.
@@ -33,7 +37,7 @@
 - Các thao tác sau phải hỏi người dùng trước: deploy, ghi DB, sửa cấu hình, xoá file. Sao lưu trước khi làm thao tác có thể mất dữ liệu (`mysqldump`, `cp .bak`).
 - Không in ra mật khẩu, nội dung `.env`, mã băm mật khẩu hay số điện thoại.
 
-### Chuyển sang dự án này (khi người dùng yêu cầu)
+### Chuyển sang dự án này (đã làm bước 1–4 ngày 27/11/2026, còn việc gỡ `khaosat/` khỏi repo KSK)
 1. Tạo CSDL `khaosat` và user MySQL riêng. Đưa mã nguồn lên một thư mục riêng (không ghi đè `/var/www/ksk/khaosat`), rồi tạo `.env`.
 2. Chạy `php sql/migrate_from_ksk.php --src=ksk_lamdong`. Script giữ nguyên id, phiếu và lịch sử, mật khẩu ksNN/dvN và admin KSK.
 3. Chạy `php sql/init.php --passwords=<file ngoài web root>` để cấp tài khoản cho đơn vị nào còn thiếu.
